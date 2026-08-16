@@ -8,34 +8,28 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        graphite: {
-          bg: '#111210',
-          secondary: '#181916',
-          surface: '#20211E',
-          border: '#343530',
-          'border-strong': '#484A42',
-        },
-        text: {
-          main: '#F3F1EA',
-          muted: '#A8A79F',
-          faint: '#6E6D66',
-        },
+        void: '#0A0A0A',
+        'void-deep': '#050505',
+        'void-surface': '#111111',
+        'void-elevated': '#1A1A1A',
+        'void-border': '#222222',
+        'near-black': '#0A0A0A',
+        ivory: '#F1EEE7',
+        'ivory-muted': '#B8B3A8',
+        'ivory-faint': '#6B6760',
         copper: {
-          DEFAULT: '#B66A4A',
-          hover: '#9E593C',
-          light: 'rgba(182, 106, 74, 0.12)',
+          DEFAULT: '#C87941',
+          light: '#D4915E',
+          dark: '#A5633A',
+          glow: 'rgba(200, 121, 65, 0.15)',
         },
-        sand: {
-          DEFAULT: '#C8B89E',
-        }
+        silver: '#8A8A8A',
+        'muted-silver': '#8A8A8A',
       },
       fontFamily: {
         sans: ['var(--font-inter)', 'Inter', 'system-ui', 'sans-serif'],
-        mono: ['var(--font-mono)', 'JetBrains Mono', 'IBM Plex Mono', 'monospace'],
+        mono: ['var(--font-mono)', 'JetBrains Mono', 'monospace'],
       },
-      maxWidth: {
-        'site': '1280px',
-      }
     },
   },
   plugins: [],

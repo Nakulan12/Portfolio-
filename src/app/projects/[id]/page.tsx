@@ -1,10 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, Github, CheckCircle2 } from 'lucide-react';
 import { PORTFOLIO_DATA } from '@/data/portfolioData';
-import { Header } from '@/components/Header';
-import { Footer } from '@/components/Footer';
 
 interface PageProps {
   params: {
@@ -38,232 +35,204 @@ export default function ProjectCaseStudyPage({ params }: PageProps) {
   const { detail } = project;
 
   return (
-    <div className="min-h-screen bg-graphite-bg text-text-main flex flex-col font-sans selection:bg-copper/20 selection:text-copper">
-      <Header />
+    <div className="min-h-screen bg-void text-ivory font-sans selection:bg-copper/20 selection:text-copper">
+      {/* Minimal back navigation */}
+      <nav className="fixed top-0 left-0 right-0 z-50 px-8 py-6">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-3 font-mono text-[10px] tracking-[0.2em] uppercase text-ivory-faint hover:text-copper transition-colors"
+        >
+          <span className="w-8 h-px bg-current" />
+          <span>Return to Universe</span>
+        </Link>
+      </nav>
 
-      <main className="flex-1 pt-32 pb-24">
-        <div className="max-w-site mx-auto px-6 lg:px-12 space-y-12">
-          
-          {/* Back Navigation Button */}
-          <div>
-            <Link
-              href="/#work"
-              className="inline-flex items-center space-x-2 font-mono text-xs font-bold text-copper hover:underline uppercase tracking-wider"
-            >
-              <ArrowLeft className="w-4 h-4" />
-              <span>BACK TO SELECTED WORK</span>
-            </Link>
+      <main className="pt-32 pb-24 px-6 lg:px-16 max-w-6xl mx-auto">
+        {/* Project header */}
+        <div className="mb-20 space-y-6">
+          <div className="font-mono text-[10px] tracking-[0.3em] uppercase text-ivory-faint">
+            Project {project.number} — {project.engineeringContext}
           </div>
 
-          {/* PROJECT HEADER */}
-          <div className="border-b border-graphite-border pb-8 space-y-4">
-            <div className="flex flex-wrap items-center gap-3 font-mono text-xs">
-              <span className="px-2.5 py-1 bg-copper text-text-main font-bold rounded">
-                PROJECT {project.number}
-              </span>
-              <span className="px-2.5 py-1 bg-graphite-surface border border-graphite-border text-text-main font-medium rounded">
-                {project.category}
-              </span>
-              <span className="text-text-muted font-semibold">
-                {project.engineeringContext}
-              </span>
-            </div>
+          <h1 className="text-5xl sm:text-7xl md:text-8xl font-sans font-bold tracking-tight text-ivory leading-[0.9]">
+            {project.title}
+          </h1>
 
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-text-main tracking-tight">
-              {project.title}
-            </h1>
-            <p className="text-lg font-mono text-copper font-semibold">
-              {project.subtitle}
-            </p>
+          <p className="text-lg text-ivory-muted max-w-2xl leading-relaxed">
+            {project.subtitle}
+          </p>
 
-            <p className="text-base text-text-muted leading-relaxed max-w-3xl pt-2">
-              {project.oneLiner}
-            </p>
+          <p className="text-sm text-ivory-faint max-w-xl leading-relaxed">
+            {project.oneLiner}
+          </p>
 
-            {/* Quick Links */}
-            <div className="flex items-center space-x-4 pt-4 font-mono text-xs">
-              {project.githubUrl && (
-                <a
-                  href={project.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center space-x-2 px-4 py-2 bg-copper text-text-main font-bold rounded hover:bg-copper-hover transition-colors"
-                >
-                  <Github className="w-4 h-4" />
-                  <span>VIEW REPOSITORY ↗</span>
-                </a>
-              )}
-            </div>
+          <div className="flex items-center gap-6 pt-4">
+            {project.githubUrl && (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-mono text-[10px] tracking-[0.2em] uppercase text-copper hover:text-copper-light transition-colors"
+              >
+                View Repository ↗
+              </a>
+            )}
+            <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-ivory-faint">
+              {project.category}
+            </span>
           </div>
+        </div>
 
-          {/* MAIN CASE STUDY BODY */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-            
-            {/* Left Main Content */}
-            <div className="lg:col-span-8 space-y-10">
-              
-              {/* THE PROBLEM */}
-              <section className="space-y-3">
-                <h2 className="font-mono text-xs tracking-widest uppercase text-copper font-bold">
-                  01 / THE PROBLEM
-                </h2>
-                <div className="p-6 bg-graphite-surface border border-graphite-border rounded-lg text-sm leading-relaxed text-text-main">
-                  {detail.problem}
-                </div>
-              </section>
+        {/* Thin divider */}
+        <div className="w-full h-px bg-void-border mb-20" />
 
-              {/* THE IDEA */}
-              <section className="space-y-3">
-                <h2 className="font-mono text-xs tracking-widest uppercase text-copper font-bold">
-                  02 / THE CORE CONCEPT
-                </h2>
-                <p className="text-sm leading-relaxed text-text-muted">
-                  {detail.idea}
-                </p>
-              </section>
-
-              {/* THE APPROACH */}
-              <section className="space-y-3">
-                <h2 className="font-mono text-xs tracking-widest uppercase text-copper font-bold">
-                  03 / TECHNICAL APPROACH
-                </h2>
-                <p className="text-sm leading-relaxed text-text-muted">
-                  {detail.approach}
-                </p>
-              </section>
-
-              {/* SYSTEM ARCHITECTURE */}
-              <section className="space-y-4">
-                <h2 className="font-mono text-xs tracking-widest uppercase text-copper font-bold">
-                  04 / SYSTEM ARCHITECTURE DIAGRAM
-                </h2>
-
-                <div className="p-6 bg-graphite-surface border border-graphite-border rounded-xl space-y-4">
-                  <div className="flex items-center justify-between border-b border-graphite-border pb-3 font-mono text-xs">
-                    <span className="font-bold text-text-main">DATA FLOW &amp; COMPONENT TOPOLOGY</span>
-                    <span className="text-text-faint">VERIFIED MAP</span>
-                  </div>
-
-                  <div className="flex flex-wrap items-center justify-center gap-3 py-6 font-mono text-xs">
-                    {detail.architectureNodes.map((node, idx) => (
-                      <React.Fragment key={node}>
-                        <div className="px-3 py-2 bg-graphite-secondary border border-graphite-border rounded text-text-main font-bold shadow-sm">
-                          {node}
-                        </div>
-                        {idx < detail.architectureNodes.length - 1 && (
-                          <span className="text-copper font-bold">→</span>
-                        )}
-                      </React.Fragment>
-                    ))}
-                  </div>
-                </div>
-              </section>
-
-              {/* IMPLEMENTATION & MY CONTRIBUTION */}
-              <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="p-6 bg-graphite-surface border border-graphite-border rounded-lg space-y-2">
-                  <h3 className="font-mono text-xs font-bold text-text-main uppercase">
-                    IMPLEMENTATION DETAILS
-                  </h3>
-                  <p className="text-xs text-text-muted leading-relaxed">
-                    {detail.implementation}
-                  </p>
-                </div>
-
-                <div className="p-6 bg-graphite-surface border border-graphite-border rounded-lg space-y-2">
-                  <h3 className="font-mono text-xs font-bold text-copper uppercase">
-                    MY VERIFIED CONTRIBUTION
-                  </h3>
-                  <p className="text-xs text-text-muted leading-relaxed">
-                    {detail.contribution}
-                  </p>
-                </div>
-              </section>
-
-              {/* CHALLENGES & FACTUAL OUTCOME */}
-              <section className="space-y-6 border-t border-graphite-border pt-8">
-                {detail.challenges && (
-                  <div className="space-y-2">
-                    <h3 className="font-mono text-xs font-bold text-text-main uppercase">
-                      ENGINEERING CHALLENGES OVERCOME
-                    </h3>
-                    <p className="text-sm text-text-muted leading-relaxed">
-                      {detail.challenges}
-                    </p>
-                  </div>
-                )}
-
-                <div className="p-6 bg-copper/10 border border-copper/20 rounded-lg space-y-2">
-                  <div className="flex items-center space-x-2 text-copper font-mono text-xs font-bold uppercase">
-                    <CheckCircle2 className="w-4 h-4" />
-                    <span>FACTUAL OUTCOME &amp; VERIFICATION</span>
-                  </div>
-                  <p className="text-sm text-text-main font-medium leading-relaxed">
-                    {detail.outcome}
-                  </p>
-                </div>
-              </section>
-
-            </div>
-
-            {/* Right Sidebar: Tech Stack & Specs */}
-            <div className="lg:col-span-4 space-y-6">
-              <div className="p-6 bg-graphite-surface border border-graphite-border rounded-xl space-y-6 sticky top-28">
-                
-                <div>
-                  <h3 className="font-mono text-xs font-bold text-text-main uppercase mb-3 border-b border-graphite-border pb-2">
-                    TECHNOLOGY STACK
-                  </h3>
-                  <div className="flex flex-wrap gap-2">
-                    {project.techStack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="px-2.5 py-1 bg-graphite-bg border border-graphite-border rounded font-mono text-xs text-text-main font-semibold"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="space-y-3 font-mono text-xs border-t border-graphite-border pt-4">
-                  <div className="flex items-center justify-between">
-                    <span className="text-text-muted">PROJECT ID:</span>
-                    <span className="font-bold text-text-main">{project.id}</span>
-                  </div>
-
-                  <div className="flex items-center justify-between">
-                    <span className="text-text-muted">DOMAIN:</span>
-                    <span className="font-bold text-text-main">{project.category}</span>
-                  </div>
-
-                  <div className="flex items-center justify-between">
-                    <span className="text-text-muted">FLAGSHIP STATUS:</span>
-                    <span className="font-bold text-copper">
-                      {project.flagship ? 'FLAGSHIP' : 'SELECTED WORK'}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="pt-2">
-                  <Link
-                    href="/#work"
-                    className="w-full inline-flex items-center justify-center space-x-2 py-3 rounded bg-copper text-text-main font-mono text-xs font-bold uppercase tracking-wider hover:bg-copper-hover transition-colors"
-                  >
-                    <ArrowLeft className="w-4 h-4" />
-                    <span>RETURN TO PORTFOLIO</span>
-                  </Link>
-                </div>
-
+        {/* Case study content — editorial layout, NOT cards */}
+        <div className="space-y-24">
+          {/* THE PROBLEM */}
+          <section className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div className="lg:col-span-3">
+              <div className="font-mono text-[10px] tracking-[0.3em] uppercase text-copper sticky top-32">
+                01 — The Problem
               </div>
             </div>
+            <div className="lg:col-span-9">
+              <p className="text-xl text-ivory leading-relaxed">
+                {detail.problem}
+              </p>
+            </div>
+          </section>
 
-          </div>
+          {/* THE CONCEPT */}
+          <section className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div className="lg:col-span-3">
+              <div className="font-mono text-[10px] tracking-[0.3em] uppercase text-copper sticky top-32">
+                02 — Core Concept
+              </div>
+            </div>
+            <div className="lg:col-span-9">
+              <p className="text-lg text-ivory-muted leading-relaxed">
+                {detail.idea}
+              </p>
+            </div>
+          </section>
 
+          {/* APPROACH */}
+          <section className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div className="lg:col-span-3">
+              <div className="font-mono text-[10px] tracking-[0.3em] uppercase text-copper sticky top-32">
+                03 — Technical Approach
+              </div>
+            </div>
+            <div className="lg:col-span-9">
+              <p className="text-lg text-ivory-muted leading-relaxed">
+                {detail.approach}
+              </p>
+            </div>
+          </section>
+
+          {/* ARCHITECTURE */}
+          <section className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div className="lg:col-span-3">
+              <div className="font-mono text-[10px] tracking-[0.3em] uppercase text-copper sticky top-32">
+                04 — Architecture
+              </div>
+            </div>
+            <div className="lg:col-span-9">
+              <div className="flex flex-wrap items-center gap-3 py-8">
+                {detail.architectureNodes.map((node, idx) => (
+                  <React.Fragment key={node}>
+                    <div className="px-4 py-2 border border-void-border text-ivory font-mono text-xs">
+                      {node}
+                    </div>
+                    {idx < detail.architectureNodes.length - 1 && (
+                      <span className="text-copper font-mono text-xs">→</span>
+                    )}
+                  </React.Fragment>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* IMPLEMENTATION */}
+          <section className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div className="lg:col-span-3">
+              <div className="font-mono text-[10px] tracking-[0.3em] uppercase text-copper sticky top-32">
+                05 — Implementation
+              </div>
+            </div>
+            <div className="lg:col-span-9 space-y-8">
+              <p className="text-sm text-ivory-muted leading-relaxed">
+                {detail.implementation}
+              </p>
+              <div className="border-l-2 border-copper pl-6">
+                <div className="font-mono text-[10px] tracking-[0.2em] uppercase text-copper mb-2">
+                  My Contribution
+                </div>
+                <p className="text-sm text-ivory leading-relaxed">
+                  {detail.contribution}
+                </p>
+              </div>
+            </div>
+          </section>
+
+          {/* CHALLENGES */}
+          {detail.challenges && (
+            <section className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+              <div className="lg:col-span-3">
+                <div className="font-mono text-[10px] tracking-[0.3em] uppercase text-ivory-faint sticky top-32">
+                  Challenges
+                </div>
+              </div>
+              <div className="lg:col-span-9">
+                <p className="text-sm text-ivory-muted leading-relaxed">
+                  {detail.challenges}
+                </p>
+              </div>
+            </section>
+          )}
+
+          {/* OUTCOME */}
+          <section className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div className="lg:col-span-3">
+              <div className="font-mono text-[10px] tracking-[0.3em] uppercase text-copper sticky top-32">
+                Outcome
+              </div>
+            </div>
+            <div className="lg:col-span-9">
+              <p className="text-lg text-ivory font-medium leading-relaxed">
+                {detail.outcome}
+              </p>
+            </div>
+          </section>
+
+          {/* TECH STACK */}
+          <section className="border-t border-void-border pt-12">
+            <div className="font-mono text-[10px] tracking-[0.3em] uppercase text-ivory-faint mb-6">
+              Technology Stack
+            </div>
+            <div className="flex flex-wrap gap-3">
+              {project.techStack.map((tech) => (
+                <span
+                  key={tech}
+                  className="px-3 py-1.5 border border-void-border font-mono text-[11px] text-ivory-muted"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
+          </section>
+        </div>
+
+        {/* Back to home */}
+        <div className="mt-24 pt-12 border-t border-void-border">
+          <Link
+            href="/"
+            className="font-mono text-[10px] tracking-[0.2em] uppercase text-copper hover:text-copper-light transition-colors"
+          >
+            ← Return to Universe
+          </Link>
         </div>
       </main>
-
-      <Footer />
     </div>
   );
 }

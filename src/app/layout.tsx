@@ -66,9 +66,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
-      <body className="bg-editorial-bg text-charcoal antialiased selection:bg-editorial-accent-light selection:text-editorial-accent">
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   );
 }
