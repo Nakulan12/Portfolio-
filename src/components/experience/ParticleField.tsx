@@ -14,8 +14,8 @@ export default function ParticleField({ scrollProgress = 0, mousePosition = { x:
   const { size, camera } = useThree()
   
   const isMobile = size.width < 768
-  const particleCount = isMobile ? 800 : 2000
-  const radius = 30
+  const particleCount = isMobile ? 400 : 2000
+  const radius = isMobile ? 22 : 30
 
   // Pre-calculate random values for each particle
   const particlesData = useMemo(() => {
@@ -51,7 +51,7 @@ export default function ParticleField({ scrollProgress = 0, mousePosition = { x:
       })
     }
     return data
-  }, [particleCount])
+  }, [particleCount, radius])
 
   const dummy = useMemo(() => new THREE.Object3D(), [])
   const mouseVec = useRef(new THREE.Vector2())

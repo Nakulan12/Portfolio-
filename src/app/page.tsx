@@ -73,7 +73,7 @@ export default function DigitalArtifact() {
   // Intro animation
   useEffect(() => {
     if (!mounted) return;
-    const timer = setTimeout(() => setIsLoaded(true), 500);
+    const timer = setTimeout(() => setIsLoaded(true), 400);
     return () => clearTimeout(timer);
   }, [mounted]);
 
@@ -81,7 +81,7 @@ export default function DigitalArtifact() {
   useEffect(() => {
     if (!mounted) return;
     const SCROLL_SPEED = 0.0004;
-    const TOUCH_SPEED = 0.002;
+    const TOUCH_SPEED = 0.0016;
     let touchStartY = 0;
 
     const handleWheel = (e: WheelEvent) => {
@@ -134,7 +134,7 @@ export default function DigitalArtifact() {
     };
   }, [mounted]);
 
-  // Mouse tracking
+  // Mouse tracking (disabled on touch devices)
   useEffect(() => {
     if (!mounted) return;
     const handleMouseMove = (e: MouseEvent) => {
@@ -187,7 +187,7 @@ export default function DigitalArtifact() {
 
       {/* Loading screen */}
       <div
-        className={`fixed inset-0 z-50 bg-void flex items-center justify-center transition-opacity duration-1000 ${
+        className={`fixed inset-0 z-50 bg-void flex items-center justify-center transition-opacity duration-700 ${
           isLoaded ? 'opacity-0 pointer-events-none' : 'opacity-100'
         }`}
       >
@@ -198,26 +198,19 @@ export default function DigitalArtifact() {
         </div>
       </div>
 
-      {/* Full-screen R3F Canvas — THIS IS THE WEBSITE */}
-      {!isMobile && (
-        <ExperienceCanvas scrollProgress={scrollProgress} mousePosition={mousePosition} />
-      )}
-
-      {/* Mobile fallback: gradient background instead of 3D */}
-      {isMobile && (
-        <div className="fixed inset-0 bg-gradient-to-b from-void via-void-surface to-void" />
-      )}
+      {/* Full-screen R3F Canvas with isMobile support */}
+      <ExperienceCanvas scrollProgress={scrollProgress} mousePosition={mousePosition} isMobile={isMobile} />
 
       {/* HTML Content Overlays — these appear at specific scroll positions */}
-      <div className="fixed inset-0 z-10 pointer-events-none">
+      <div className="fixed inset-0 z-10 pointer-events-none overflow-hidden">
         {/* Origin intro overlay — subtle label */}
         {scrollProgress < 0.15 && (
           <div
-            className="absolute bottom-12 left-1/2 -translate-x-1/2 text-center"
+            className="absolute bottom-10 md:bottom-12 left-1/2 -translate-x-1/2 text-center"
             style={{ opacity: Math.max(0, 1 - scrollProgress * 10) }}
           >
             <div className="font-mono text-[10px] tracking-[0.3em] text-[#F1EEE7]/60 uppercase animate-pulse">
-              scroll to enter
+              scroll to explore
             </div>
           </div>
         )}
