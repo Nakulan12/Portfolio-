@@ -201,6 +201,14 @@ export default function DigitalArtifact() {
       {/* Full-screen R3F Canvas with isMobile support */}
       <ExperienceCanvas scrollProgress={scrollProgress} mousePosition={mousePosition} isMobile={isMobile} />
 
+      {/* Semantic Accessible Identity for Search Crawlers and Screen Readers */}
+      <header className="sr-only">
+        <h1>Nakulan R. — Software Engineer | Backend, Cloud &amp; AI</h1>
+        <p>
+          Official portfolio of Nakulan R. (Nakulan), a Software Engineering student building backend systems, cloud applications, and AI-powered software based in Coimbatore, India.
+        </p>
+      </header>
+
       {/* HTML Content Overlays — these appear at specific scroll positions */}
       <div className="fixed inset-0 z-10 pointer-events-none overflow-hidden">
         {/* Origin intro overlay — subtle label */}
