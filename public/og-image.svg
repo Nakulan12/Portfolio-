@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#111210"/>
+  <rect x="40" y="40" width="1120" height="550" fill="#181916" stroke="#343530" stroke-width="2" rx="8"/>
+  
+  <!-- Grid Lines -->
+  <line x1="80" y1="140" x2="1120" y2="140" stroke="#20211E" stroke-width="1.5"/>
+  <line x1="80" y1="490" x2="1120" y2="490" stroke="#20211E" stroke-width="1.5"/>
+  
+  <!-- Status Badge -->
+  <rect x="80" y="80" width="310" height="36" rx="18" fill="#20211E" stroke="#B66A4A" stroke-opacity="0.3" stroke-width="1"/>
+  <circle cx="98" cy="98" r="4" fill="#B66A4A"/>
+  <text x="112" y="103" font-family="monospace" font-size="12" font-weight="600" fill="#B66A4A" letter-spacing="1">SOFTWARE ENGINEER</text>
+  
+  <!-- Main Editorial Heading -->
+  <text x="80" y="240" font-family="system-ui, -apple-system, sans-serif" font-size="72" font-weight="800" fill="#F3F1EA" letter-spacing="-2">NAKULAN R.</text>
+  
+  <!-- Subtitle -->
+  <text x="80" y="300" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="600" fill="#B66A4A">I BUILD SYSTEMS TO UNDERSTAND HOW THEY WORK.</text>
+  
+  <!-- Focus Tags -->
+  <text x="80" y="420" font-family="monospace" font-size="16" font-weight="500" fill="#A8A79F" letter-spacing="0.5">BACKEND  ·  CLOUD  ·  SYSTEMS  ·  AI ENGINEERING</text>
+  <text x="80" y="450" font-family="system-ui, -apple-system, sans-serif" font-size="16" fill="#6E6D66">M.Sc. Software Systems · Sri Krishna Arts &amp; Science College</text>
+  
+  <!-- Footer Tagline -->
+  <text x="80" y="535" font-family="monospace" font-size="14" fill="#B66A4A" font-weight="600">nakulan.in</text>
+  <text x="1120" y="535" font-family="monospace" font-size="14" fill="#A8A79F" text-anchor="end">STILL LEARNING. STILL BUILDING.</text>
+</svg>
